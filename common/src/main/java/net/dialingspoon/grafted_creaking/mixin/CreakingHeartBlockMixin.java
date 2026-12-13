@@ -28,12 +28,12 @@ public class CreakingHeartBlockMixin {
         return instance.is(BlockTags.LOGS) || instance.is(Blocks.MUSHROOM_STEM) || instance.is(BlockTags.BAMBOO_BLOCKS);
     }
 
-    @WrapOperation(method = "hasRequiredLogs", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getValue(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;", ordinal = 1))
-    private static Comparable isMushroom(BlockState instance, Property property, Operation<Comparable> original, @Local Direction.Axis axis) {
+    @WrapOperation(method = "hasRequiredLogs", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getValueOrElse(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Comparable;"))
+    private static Comparable isMushroom(BlockState instance, Property property, Comparable comparable, Operation<Comparable> original) {
         if (instance.is(Blocks.MUSHROOM_STEM)) {
-            return axis;
+            return comparable;
         }
-        return original.call(instance, property);
+        return original.call(instance, property, comparable);
     }
 
     @WrapOperation(method = {"updateState", "animateTick"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;getValue(Lnet/minecraft/world/attribute/EnvironmentAttribute;Lnet/minecraft/core/BlockPos;)Ljava/lang/Object;"))
