@@ -1,8 +1,8 @@
 {
   "required": true,
-  "package": "net.dialingspoon.grafted_creaking.fabric.mixin",
-  "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
+  "package": "${mod_package}.fabric.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
   "mixins": [
     "CreakingMixin"
   ],
