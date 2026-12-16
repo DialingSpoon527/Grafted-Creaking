@@ -1,16 +1,16 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "net.dialingspoon.grafted_creaking.mixin",
   "compatibilityLevel": "JAVA_21",
-  "minVersion": "0.8",
-  "client": [
-    "CreakingRendererMixin",
-    "CreakingRenderStateMixin"
-  ],
   "mixins": [
     "CreakingHeartBlockEntityMixin",
     "CreakingHeartBlockMixin",
     "CreakingMixin"
+  ],
+  "client": [
+    "CreakingRendererMixin",
+    "CreakingRenderStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1
