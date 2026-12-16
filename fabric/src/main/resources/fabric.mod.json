@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "id": "grafted_creaking_texture",
-  "version": "${version}",
-  "name": "Grafted Creaking",
-  "description": "Adds variants to the creaking based on the wood used to spawn it.",
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
   "authors": [
     "DialingSpoon527"
   ],
   "contact": {
-    "issues": "https://github.com/19Phin/Grafted-Creaking/issues",
-    "sources": "https://github.com/19Phin/Grafted-Creaking"
+    "sources": "https://github.com/DialingSpoon527/${git}",
+    "issues": "https://github.com/DialingSpoon527/${git}/issues"
   },
   "license": "MIT",
-  "icon": "icon.png",
-  "environment": "*",
+  "icon": "assets/${mod_id}/icon.png",
+  "environment": "${fabric_environment}",
   "entrypoints": {
     "main": [
-      "net.dialingspoon.grafted_creaking.fabric.GraftedCreakingFabric"
+      "${mod_package}.fabric.${mod_class}Fabric"
     ]
   },
   "mixins": [
-    "grafted_creaking.mixins.json",
-    "grafted_creaking.fabric.mixins.json"
+    "${mod_code_id}.mixins.json",
+    "${mod_code_id}.fabric.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.9",
-    "minecraft": ">1.21.11",
-    "java": ">=21",
+    "fabricloader": "*",
+    "minecraft": "${fabric_minecraft_version_range}",
+    "java": ">=${java_version}",
     "fabric-api": "*"
   },
   "conflicts": {
-    "grafted_creaking": "*"
+    "${fabric_conflict_mod_id}": "*"
   }
 }
