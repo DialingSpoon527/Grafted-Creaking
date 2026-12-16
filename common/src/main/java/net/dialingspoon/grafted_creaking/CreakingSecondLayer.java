@@ -5,6 +5,7 @@ import net.dialingspoon.grafted_creaking.Interfaces.CreakingRenderStateInterface
 import net.minecraft.client.model.CreakingModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
