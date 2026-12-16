@@ -1,31 +1,32 @@
 modLoader = "javafml"
-loaderVersion = "[6,)"
-issueTrackerURL = "https://github.com/19Phin/Grafted-Creaking/issues"
+loaderVersion = "[1,)"
+issueTrackerURL = "https://github.com/DialingSpoon527/${git}/issues"
 license = "MIT"
 
 [[mods]]
-modId = "grafted_creaking_texture"
-version = "${version}"
-displayName = "Grafted Creaking"
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+displayURL = "https://github.com/DialingSpoon527/${git}"
 authors = "DialingSpoon527"
 description = '''
-Adds variants to the creaking based on the wood used to spawn it.
+${mod_description}
 '''
-logoFile = "icon.png"
-
-[[dependencies.grafted_creaking_texture]]
-modId = "neoforge"
-type = "required"
-versionRange = "[21.4, 21.6)"
-ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.grafted_creaking_texture]]
-modId = "minecraft"
-type = "required"
-versionRange = "[1.21.4, 1.21.6)"
-ordering = "NONE"
-side = "BOTH"
+logoFile = "assets/${mod_id}/icon.png"
 
 [[mixins]]
-config = "grafted_creaking.mixins.json"
+config = "${mod_code_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neoforge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
